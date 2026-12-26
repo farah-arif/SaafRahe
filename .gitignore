@@ -1,47 +1,24 @@
-# Dependencies
-node_modules/
-
-# Environment variables
+node_modules
 .env
-.env.*
-!.env.example
-
-# Database
-.data/
-*.db
-
-# Build output
-dist/
-build/
-
-# Testing artifacts
-test-results/
+.data
+dist
+test-results
+*.log
+evidence/
 coverage/
 playwright-report/
-evidence/
-
-# Videos
+.env.*
+!.env.example
 *.mp4
 *.mov
 *.avi
 *.mkv
 *.webm
-
-# Extra documentation
-CHECKLIST.md
-TEST_RESULTS.md
-VERSIONS.txt
-
-# Archives
 *.zip
 *.rar
 *.7z
-
-# Logs
-*.log
-
-# Editor files
+CHECKLIST.md
+TEST_RESULTS.md
+VERSIONS.txt
 .vscode/
 .idea/
-.DS_Store
-Thumbs.db

@@ -2,9 +2,17 @@
   <img src="public/assets/logo.svg" width="72" alt="SaafRahe logo" />
   <h1>SaafRahe</h1>
   <p><strong>Making cleanliness last.</strong></p>
-  <p>Community waste reporting, independent verification and follow-up in Karachi</p>
-  <p><a href="#quick-start">Quick start</a> · <a href="DEMO.md">Demo walkthrough</a> · <a href="#testing">Testing</a> · <a href="CHECKLIST.md">Pilot checklist</a></p>
+  <p>Sirf saaf ho nahi, saaf rahe.</p>
+  <p><a href="#quick-start">Quick start</a> · <a href="DEMO.md">Demo walkthrough</a> · <a href="#testing">Testing</a></p>
+  <p>
+    <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-075B4C" />
+    <img alt="React 19" src="https://img.shields.io/badge/React-19-14647A" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6" />
+    <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-replica_set-116149" />
+  </p>
 </div>
+
+SaafRahe helps Karachi residents and collection teams investigate recurring waste, verify pickups and measure whether a cleanup lasts.
 
 ## Did the neighborhood stay clean?
 
@@ -22,7 +30,9 @@ The entrance was clear on **2 of 3 visits**. Both locations were clear together 
 
 This project explores the **Saaf Karachi** challenge from CodeStorm Karachi 2026, using Qalandaria Park in North Nazimabad as its setting.
 
-> **Local simulation only.** All people, service agreements, prices, receipts and outcomes are fictional. No real pickups, payments or identity checks take place. The v2.0 interface and screenshots still use the original project name, **Phir Se Karachi**.
+> **Local simulation only.** All people, service agreements, prices, receipts and outcomes are fictional. No real pickups, payments or identity checks take place.
+
+<p align="center"><img src="public/assets/park.svg" width="520" alt="Illustration of a collection vehicle at Qalandaria Park" /></p>
 
 ## How it works
 
@@ -32,14 +42,6 @@ This project explores the **Saaf Karachi** challenge from CodeStorm Karachi 2026
 4. **Reconcile the load.** An auditor compares the receipt with a separate demo register. Multiple measured stops can share one receipt. Corrected and shared receipts require a second reviewer, alongside a random sample of other approvals.
 5. **Investigate a return.** The coordinator records evidence, an alternative explanation and a proposed action. A reviewer can support the finding or request more evidence.
 6. **Evaluate the change.** Record what was implemented and inspect both locations after 24 hours and on days 7, 30 and 90. Extra visits count. Missed checks remain unknown.
-
-## Product preview
-
-| Neighborhood dashboard | Intervention follow-up |
-|---|---|
-| [![Neighborhood results showing one clear paired visit out of three](evidence/outcomes.png)](evidence/outcomes.png) | [![Reviewed action and inspection results](evidence/intervention.png)](evidence/intervention.png) |
-
-[Mobile reporting](evidence/resident-mobile.png) · [Monitoring mode](evidence/monitoring-mobile.png) · [Funding calculator](evidence/funding.png) · [Receipt review](evidence/receipt-review.png)
 
 ## Quick start
 
@@ -90,7 +92,7 @@ The first launch creates a local database under `.data/demo`. To enable simulate
 
 If the MongoDB download is unavailable, set `MONGOMS_SYSTEM_BINARY` to the path of a compatible local `mongod` executable. Keep `.env`, `.data`, `node_modules` and `test-results` out of version control.
 
-## Engineering overview
+## Architecture
 
 | Layer | Implementation |
 |---|---|
@@ -130,10 +132,10 @@ npm run verify
 
 The recorded v2.0 run passed **51 executions covering 34 distinct tests**, with no failures or skips. Regression checks deliberately rerun selected cases. Lint, type checking and the production build also passed.
 
-Verification used Debian 13, Node.js 24, MongoDB 7.0.24 and Chromium 158. Windows and live Urdu dictation remain unverified. See the [test report](TEST_RESULTS.md), [verification log](evidence/verify.txt) and [restart check](evidence/restart.txt).
+Verification used Debian 13, Node.js 24, MongoDB 7.0.24 and Chromium 158. Windows and live Urdu dictation remain unverified. 
 
 ## Before a field pilot
 
-A real pilot needs an authorized collector, an accepting destination, verified costs, independent evidence and agreed worker safeguards. The [field checklist](CHECKLIST.md) explains what to validate before involving residents or handling real waste.
+A real pilot needs written authorization, a receiving facility, verified prices, worker safeguards and independent field checks. Replace the shared demo credentials and temporary session store before handling real records.
 
 The first question for a pilot is simple. **After a change to collection, how often are both the park entrance and the surrounding street clear, and what does that improvement cost?**

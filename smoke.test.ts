@@ -14,6 +14,8 @@ test("production HTML and browser smoke with both indexing modes", () =>
           r.text.includes('canonical" href="https://demo.example' + path + '"'),
         );
         assert.match(r.text, /og:description/);
+        assert.match(r.text, /<title>[^<]*SaafRahe<\/title>/);
+        assert.match(r.text, /og:title" content="[^"]*SaafRahe/);
         assert.match(r.text, flag ? /content="index,follow"/ : /noindex/);
       }
       assert.equal(

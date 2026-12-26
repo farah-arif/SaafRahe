@@ -1,4 +1,4 @@
-# A three-minute demonstration at Qalandaria Park
+# SaafRahe · A three-minute demonstration at Qalandaria Park
 
 Start with `npm run story` after the setup in README.md. This is a fictional investigation. Open the workspace in separate browser profiles as **omar**, **hina** and **sadia**, or switch using Sign out. Refresh the other profile after each change. No real waste is collected.
 

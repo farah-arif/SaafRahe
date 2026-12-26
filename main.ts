@@ -47,7 +47,7 @@ else {
   const listener = app.listen(
     Number(process.env.PORT || 3000),
     "127.0.0.1",
-    () => console.log("Phir Se Karachi ready"),
+    () => console.log("SaafRahe ready"),
   );
   let closing = false;
   const shutdown = async () => {

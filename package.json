@@ -1,7 +1,7 @@
 {
-  "name": "phir-se-karachi",
+  "name": "saafrahe",
   "version": "2.0.0",
-  "description": "Local simulation for waste collection, independent checks and prevention at Qalandaria Park",
+  "description": "SaafRahe local simulation for waste collection, independent checks and prevention at Qalandaria Park",
   "scripts": {
     "dev": "npm run build && node --import tsx main.ts --dev",
     "start": "node --import tsx main.ts",
