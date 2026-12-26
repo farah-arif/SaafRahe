@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 160">
+<rect width="300" height="160" fill="#c9e9e1"/>
+<circle cx="246" cy="41" r="23" fill="#ffd279"/>
+<path fill="#549677" d="M0 110V49Q31 12 64 67Q103 24 137 88Q146 33 223 73Q275 34 300 67V109Z"/>
+<path fill="#f8c88a" d="M0 76H300V160H0Z"/>
+<path fill="#18483f" d="M29 115V26H173V115Z"/>
+<path fill="#f6b974" d="M18 115V25H185V115H162V88C162 30 44 30 44 88V115Z"/>
+<path fill="#126358" d="M14 21H190V44H14Z"/>
+<text x="102" y="37" text-anchor="middle" font-family="sans-serif" font-size="12" fill="white">QALANDARIA PARK</text>
+<rect y="110" width="300" height="50" fill="#aac5b6"/>
+<path stroke="#fffada" stroke-width="4" d="M0 115H300M0 147H300"/>
+<path fill="#e99a38" d="M231 76H272L266 124H237Z"/><path stroke="#16473e" stroke-width="7" d="M227 76H276"/>
+</svg>

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database
+.data/
+*.db
+
+# Build output
+dist/
+build/
+
+# Testing artifacts
+test-results/
+coverage/
+playwright-report/
+evidence/
+
+# Videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Extra documentation
+CHECKLIST.md
+TEST_RESULTS.md
+VERSIONS.txt
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
