@@ -93,7 +93,9 @@ export function observed(c: any, now: number) {
 export function trialSummary(c: any, cases: any[], now: number) {
   const trial = c.trials?.at(-1);
   if (!trial?.started) return;
-  const records: Reading[] = cases.flatMap((x) => x.checks);
+  const pair = ["Adjacent street", "Qalandaria Park entrance"];
+  const local = cases.filter((x) => x.place === c.place || (pair.includes(c.place) && pair.includes(x.place)));
+  const records: Reading[] = local.flatMap((x) => x.checks);
   const all = records.filter((v) => v.at > trial.started && v.at <= now);
   const span = Math.min(now - trial.started, 7 * dayMs);
   const before = observationSummary(
@@ -112,32 +114,38 @@ export function trialSummary(c: any, cases: any[], now: number) {
   const out = all.some(problem);
   const gap =
     all.some((v) => !paired(v)) || scheduleForTrial.some((d) => d.missing);
-  const openReport = cases.some(
+  const openReport = local.some(
     (x) =>
       x.reports.some((r: any) => r.at > trial.started) &&
       !x.baseline &&
       !x.clearedWithoutPickup,
   );
-  const days = new Set(
-    all
-      .filter(clearPair)
-      .map((v) => Math.floor((v.at - trial.started) / dayMs))
-      .filter((d) => d >= 1 && d <= 30),
-  ).size;
+  const byDay = new Map<number, boolean>();
+  for (const v of all) {
+    const day = Math.floor((v.at - trial.started) / dayMs);
+    if (day >= 1 && day <= 90 && (paired(v) || problem(v)))
+      byDay.set(day, byDay.get(day) !== false && clearPair(v));
+  }
+  const days = [...byDay.values()].filter(Boolean).length;
+  const checked = byDay.size;
+  const unknown = Math.max(
+    0,
+    Math.min(90, Math.floor((now - trial.started) / dayMs)) - checked,
+  );
   const status = out
     ? "Waste seen again"
     : openReport
       ? "Report needs inspection"
       : gap
         ? "Evidence incomplete"
-        : days === 30
-          ? "30 days observed clear"
-          : all.length
-            ? "Clear at sampled visits"
-            : "Awaiting first visit";
+        : all.length
+          ? "Clear at sampled visits"
+          : "Awaiting first visit";
   return {
     status,
     days,
+    checked,
+    unknown,
     before,
     after,
     span,
@@ -183,8 +191,9 @@ export function indicators(all: any[], now: number) {
     "Second checks outstanding": all.filter(
       (c) => c.recheck && !c.recheck.closed,
     ).length,
-    "30 days observed clear / current service trials": ratio(
-      cycles.filter((t) => t.status === "30 days observed clear").length,
+    "Both clear on checked days / trials": ratio(
+      cycles.filter((t) => t.checked && t.status === "Clear at sampled visits")
+        .length,
       cycles.length,
     ),
   };

@@ -230,7 +230,7 @@ test(
       await save(h, "Save inspection");
       await see(h, "Clear at sampled visits");
       await o.reload();
-      await see(o, "1/30");
+      await see(o, "1/1 checked days clear");
       await o.setViewportSize({ width: 1366, height: 880 });
       await shot(o, "intervention");
       await o.getByText("Monthly cost & funding", { exact: false }).click();

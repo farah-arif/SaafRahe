@@ -318,7 +318,15 @@ export async function view(u: any) {
         safe.environment = observed(c, s.now);
         safe.trial = trialSummary(c, s.cases, s.now);
         if (u.role === "Coordinator") {
-          safe.reports = c.reports.map((r: any) => ({ ...r, by: undefined }));
+          safe.reports = c.reports.map(
+            ({ at, source, bags, material, evidence }: any) => ({
+              at,
+              source,
+              bags,
+              material,
+              evidence,
+            }),
+          );
           safe.reviews = c.reviews.map((r: any) => ({
             type: r.type,
             outcome: r.outcome ? "Reviewed" : undefined,
@@ -415,20 +423,28 @@ export async function view(u: any) {
         ? s.cases
             .filter(
               (c: any) =>
-                !c.baseline && s.now - (c.observed ?? c.created) <= 7200000,
+                !c.baseline && !c.collected && !c.clearedWithoutPickup,
             )
             .map(({ id, place, created }: any) => ({ id, place, created }))
         : [],
     events: staff
       ? events.map((e) =>
           u.role === "Coordinator" &&
-          ["resolve", "appeal", "concern", "report"].includes(e.action)
+          ["resolve", "appeal", "concern", "report"].includes(
+            e.action.replace(/^blocked /, ""),
+          )
             ? {
-                ...e,
+                id: e.id,
+                at: e.at,
+                action: e.action,
+                before: e.before,
+                after: e.after,
                 actor: "Private",
-                detail:
-                  e.action === "report"
-                    ? e.detail
+                role: "Private",
+                detail: e.action.startsWith("blocked ")
+                  ? "Private request declined"
+                  : e.action === "report"
+                    ? "Report recorded"
                     : e.action === "resolve"
                       ? "Review closed privately"
                       : "Private review opened",

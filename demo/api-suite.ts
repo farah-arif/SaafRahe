@@ -155,6 +155,16 @@ test("baseline alone cannot verify, old receipt, mismatch, appeal, correction an
   await act("hina", "approve", { reason }, 409);
   await act("ali", "ticket", { ...ticket, number: " hr 1 00 " });
   await act("ali", "appeal", { reason });
+  await act("sana", "concern", { reason }, 409);
+  await act("ali", "appeal", { reason }, 409);
+  for (const action of ["blocked concern", "blocked appeal"]) {
+    const e = (await view("omar")).events.find(
+      (e: { action: string }) => e.action === action,
+    );
+    assert.equal(e.actor, "Private");
+    assert.equal(e.role, "Private");
+    assert.equal(e.evidence, undefined);
+  }
   await act("hina", "resolve", { reason });
   await act("ali", "ticket", { ...ticket, number: "HR300" });
   await act("ali", "ticket", { ...ticket, number: "HR400" });
@@ -190,6 +200,16 @@ test("independent approval, unsupported concern and persistence across app resta
   for (const n of ["omar", "ali"]) await act(n, "approve", { reason }, 403);
   await act("hina", "approve", { reason });
   await act("sana", "concern", { reason });
+  await act("sana", "concern", { reason }, 409);
+  await act("ali", "appeal", { reason }, 403);
+  for (const action of ["blocked concern", "blocked appeal"]) {
+    const e = (await view("omar")).events.find(
+      (e: { action: string }) => e.action === action,
+    );
+    assert.equal(e.actor, "Private");
+    assert.equal(e.role, "Private");
+    assert.equal(e.evidence, undefined);
+  }
   await act("hina", "resolve", { reason });
   const c = (await world()).cases.find((x: any) => x.id === id);
   assert.equal(c.disposal, "Verified");

@@ -22,3 +22,6 @@ TEST_RESULTS.md
 VERSIONS.txt
 .vscode/
 .idea/
+screens/
+*.pem
+*.key

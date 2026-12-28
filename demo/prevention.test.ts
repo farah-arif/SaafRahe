@@ -54,11 +54,11 @@ test("no inference from missing street observations or repeated clean entries", 
   assert.equal(t.days, 2);
   assert.equal(indicators([c], start + 30 * day)["Nearby unknown"], 1);
 });
-test("30 distinct clear days required and a nearby return on another case overrides them", () => {
+test("a return at the same location overrides favorable samples", () => {
   const c = fixture(Array.from({ length: 30 }, (_, i) => visit(i + 1)));
   assert.equal(
     trialSummary(c, [c], start + 30 * day)?.status,
-    "30 days observed clear",
+    "Clear at sampled visits",
   );
   const other = { checks: [visit(14, "Clean", "Waste returned")], reports: [] };
   assert.equal(
@@ -196,4 +196,24 @@ test("equal observation windows exclude unpaired readings from the comparison", 
   assert.equal(t.after.rate, "1/1");
   assert.equal(t.after.missing, 1);
   assert.equal(t.status, "Evidence incomplete");
+});
+test("four samples do not imply 90 days, unrelated places never affect a trial", () => {
+  const c = { ...fixture([1, 7, 30, 90].map((n) => visit(n))), place: "gate" };
+  const other = { ...fixture([visit(3, "Waste returned")]), place: "mall" };
+  const t = trialSummary(c, [c, other], start + 90 * day)!;
+  assert.deepEqual([t.days, t.checked, t.unknown, t.out], [4, 4, 86, false]);
+});
+test("one active heap survives a day without a report", () => {
+  const s = initial();
+  for (const n of [0, 3, 27]) {
+    s.now = start + n * hour;
+    apply(s, { name: "sana", role: "Resident" }, "report", {
+      at: s.now,
+      source: "App",
+      material: "Mixed",
+      place: "Qalandaria Park entrance",
+    });
+  }
+  assert.equal(s.cases.length, 1);
+  assert.equal(s.cases[0].reports.length, 3);
 });

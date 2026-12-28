@@ -1,141 +1,128 @@
 <div align="center">
-  <img src="public/assets/logo.svg" width="72" alt="SaafRahe logo" />
+  <img src="public/logo.svg" alt="" width="64" />
   <h1>SaafRahe</h1>
-  <p><strong>Making cleanliness last.</strong></p>
-  <p>Sirf saaf ho nahi, saaf rahe.</p>
-  <p><a href="#quick-start">Quick start</a> · <a href="DEMO.md">Demo walkthrough</a> · <a href="#testing">Testing</a></p>
-  <p>
-    <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-075B4C" />
-    <img alt="React 19" src="https://img.shields.io/badge/React-19-14647A" />
-    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6" />
-    <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-replica_set-116149" />
-  </p>
+  <p><strong>Did the street stay clean?</strong><br />
+  <span lang="ur" dir="rtl">صرف صاف ہو نہیں، صاف رہے۔</span></p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#try-one-case">Try one case</a> · <a href="OPERATIONS.md">Field guide</a> · <a href="TESTING.md">Test results</a> · <a href="demo/README.md">Original demo</a></p>
 </div>
 
-SaafRahe helps Karachi residents and collection teams investigate recurring waste, verify pickups and measure whether a cleanup lasts.
+SaafRahe helps neighbourhood teams in Karachi track recurring waste. Residents report what they see, coordinators follow up with the collection service, and independent auditors check the original spot and the next street. The team can then compare conditions before and after a change in collection.
 
-## Did the neighborhood stay clean?
+<p align="center"><img src="public/park.svg" width="430" alt="Illustration of a waste collection truck at the entrance to Qalandaria Park" /></p>
 
-A crew clears the entrance to Qalandaria Park. An auditor checks the disposal receipt. A week later, the entrance looks clean. **Would you close the case?**
+## A clean gate can hide a problem
 
-SaafRahe records what happened between visits and checks the neighboring street. In the included simulation, those extra observations change the answer.
+Imagine a crew clears the entrance to a park. On the next visit, the gate is clear but the nearby lane has a new pile. SaafRahe keeps the case open. The observation tells the team where to investigate. It cannot establish who left the waste or whether it moved from the gate.
 
-| Inspection | Park entrance | Adjacent street |
-|---|---|---|
-| After 24 hours | Clear | Clear |
-| Day 2, extra visit | Waste returned | Clear |
-| Day 7 | Clear | Waste present |
+| Independent check | Park gate | Nearby lane | Daily result |
+| --- | --- | --- | --- |
+| Day 1 | Clear | Clear | Both clear |
+| Day 7 | Clear | Waste seen | Needs attention |
+| Day 30 | Clear | Unchecked | Unknown |
+| Day 90 | Clear | Clear | Both clear |
 
-The entrance was clear on **2 of 3 visits**. Both locations were clear together on **1 of 3**. The observations justify investigating the nearby pile. They cannot establish who left it or whether anyone moved the original waste.
+In this example, **both places were clear on 2 of 3 checked days**. With no other visits, 87 days remain unknown. Multiple checks on one date count once. Any waste sighting by an auditor on that date takes priority over a later clean observation.
 
-This project explores the **Saaf Karachi** challenge from CodeStorm Karachi 2026, using Qalandaria Park in North Nazimabad as its setting.
+## How the pilot works
 
-> **Local simulation only.** All people, service agreements, prices, receipts and outcomes are fictional. No real pickups, payments or identity checks take place.
+- **Residents** can report waste or confirm a clear spot in Urdu or English. A photo and location are optional. Coordinators can also record phone and in-person reports.
+- **Coordinators** group sightings under one active case per site pair, log missed pickups, record complaint references and track follow-up deadlines. Reports are free. A calculator estimates the cost of monitoring.
+- **Workers** can check assignments, report unsafe conditions and request private review. A time-limited code lets a resident check the scheduled vehicle and window.
+- **Auditors** inspect both locations, review proposed changes and revisit sites on days 1, 7, 30 and 90. A new report of waste after closure opens a linked case.
 
-<p align="center"><img src="public/assets/park.svg" width="520" alt="Illustration of a collection vehicle at Qalandaria Park" /></p>
+Results keep community reports separate from independent checks. A coordinator can publish a site's aggregate results with permission. Publication is off by default.
 
-## How it works
-
-1. **Report a public location.** Residents choose a landmark and describe the waste. A coordinator can record phone or in-person observations. Matching reports are grouped to reduce duplicate work.
-2. **Check whether collection is possible.** The coordinator reviews funding, partner availability, vehicle eligibility and destination acceptance. Reporting and inspections remain available when collection is paused.
-3. **Verify the assignment.** Residents can compare a time-limited reference with the crew alias, vehicle, landmark and pickup window. Workers can decline unsafe jobs. A valid reference alone cannot establish personal identity.
-4. **Reconcile the load.** An auditor compares the receipt with a separate demo register. Multiple measured stops can share one receipt. Corrected and shared receipts require a second reviewer, alongside a random sample of other approvals.
-5. **Investigate a return.** The coordinator records evidence, an alternative explanation and a proposed action. A reviewer can support the finding or request more evidence.
-6. **Evaluate the change.** Record what was implemented and inspect both locations after 24 hours and on days 7, 30 and 90. Extra visits count. Missed checks remain unknown.
+> **Pilot status**<br />
+> This is an independent, invitation-only project. Complaints require a human follow-up with the responsible service. The application does not take payments or certify disposal. Complete the [operating checks](OPERATIONS.md) before using real data.
 
 ## Quick start
 
-Use **Node.js 24**, npm and a writable project directory. The first run downloads dependencies and a MongoDB executable. The app starts a private single-node replica set automatically.
-
-From the repository root in Windows PowerShell, run the following commands.
+Use **Node.js 24.12 or later in the 24.x series**, npm and MongoDB Community Server. Open a terminal in VS Code and run the following commands.
 
 ```powershell
-Copy-Item .env.example .env
+git clone https://github.com/farah-arif/SaafRahe.git
+cd SaafRahe
 npm ci --ignore-scripts
-npm run story
+npm run local
 ```
 
-On macOS or Linux, use `cp .env.example .env` for the first command. Keep your existing `.env` if you have already configured the project.
+Open [the practice workspace](http://127.0.0.1:3050). The interface opens in Urdu. Select **English** to switch languages. The terminal prints four practice accounts with separate generated passwords.
 
-Open [the local workspace](http://127.0.0.1:3000/app), select **omar** and use the prefilled demo password. Open **QP-101** to inspect the original cleanup, then **QP-102** to investigate the return.
+The local command starts a separate MongoDB process on port 27953. Use fictional data on a trusted computer. The database and practice passwords persist in `.data/`. Keep this folder private. Press Ctrl+C to stop, then run `npm run local` to reopen.
 
-The story starts on day seven in a temporary database. Stop it with Ctrl+C. Running it again restores the same starting scenario.
+<details>
+<summary>MongoDB path on Windows</summary>
 
-### Demo accounts
+The launcher checks the standard Windows installation directory and your PATH. If needed, set the location of your installed executable in PowerShell. Replace the example version with yours.
 
-All fictional accounts use `ParkDemo26!`. Use separate browser profiles for simultaneous sessions and refresh after another role makes a change.
+```powershell
+$env:MONGOD_PATH = "C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe"
+npm run local
+```
 
-| Account | Role | What to try |
-|---|---|---|
-| `sana`, `zara` | Resident | Report waste or raise a private concern |
-| `omar` | Coordinator | Test funding, assign work and investigate recurring waste |
-| `ali`, `noor` | Worker | Record a pickup, request support or correct a receipt |
-| `hina`, `sadia` | Auditor | Verify receipts, inspect sites and review each other’s decisions |
-| `bilal` | Unapproved applicant | Confirm that job access is denied |
+</details>
 
-### Start a persistent demo
+## Try one case
 
-Stop the story first. Keep ports 3000 and 27941 available.
+Sign out between roles or use separate browser profiles. Use the same site throughout.
 
-```bash
+1. Sign in as `resident`. Select **Park gate** and report waste at the gate and a clear East lane. Repeat the report and check that the case ID stays the same.
+2. As `coordinator`, open **Service**. Log a missed pickup and **No answer**. Then select **Reported cleared** with an invented reference such as `SIM-120`. The case should still need inspection. Do not call a real helpline during practice.
+3. As `auditor`, inspect a clear gate and a dirty lane. Record another visit with both spots clear. Open the inspection schedule and check the follow-up dates.
+4. As `resident`, report a new pile. The new case should link to the closed one.
+5. Under **Prevention**, let the coordinator propose one service change and record an alternative explanation. An auditor reviews it. After implementation, **Results** compares up to 14 completed days on each side, excluding the day of the change.
+
+For the original CodeStorm walkthrough with fictional receipts and simulated time, see the [separate local demo](demo/README.md). Keep its data and shared practice credentials out of field installations.
+
+## Run against a dedicated database
+
+For a new installation, follow the [operating guide](OPERATIONS.md). Each organization needs its own database and application instance. Use a MongoDB replica set or compatible managed cluster. The field server starts without practice data.
+
+```powershell
+npm ci --ignore-scripts
+Copy-Item .env.example .env
+# Set the real URI, database, origin and proxy details before continuing.
 npm run build
+npm run account -- new locallead coordinator
+npm run account -- new inspector01 auditor
+npm run account -- new household01 resident
+npm run account -- new crew01 worker
 npm start
 ```
 
-The first launch creates a local database under `.data/demo`. To enable simulated pickups, sign in as Omar and save a funded monthly scenario. With the example costs, 150 contributing households at PKR 300 each cover PKR 45,000 per month. At 100 households, the calculator shows a PKR 15,000 shortfall. These are illustrative assumptions.
+Account commands print the new password once. Give each person a separate account through a private channel. Do not paste console output into issue trackers. Revocation and rotation both invalidate existing sessions. Rotation re-enables a disabled account.
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Build and launch the development proxy on port 5173 |
-| `npm run seed` | Initialize demo fixtures while preserving existing cases |
-| `npm run reset` | **Erase and reseed the persistent demo database** |
-
-If the MongoDB download is unavailable, set `MONGOMS_SYSTEM_BINARY` to the path of a compatible local `mongod` executable. Keep `.env`, `.data`, `node_modules` and `test-results` out of version control.
-
-## Architecture
-
-| Layer | Implementation |
-|---|---|
-| Client | React, TypeScript, Vite and Lucide |
-| API | Node.js, Express, Zod, session authentication and CSRF checks |
-| Persistence | MongoDB, Mongoose transactions, unique receipt reservations and idempotent writes |
-| Quality | ESLint, TypeScript, Node.js test runner, Supertest and Playwright |
-
-The main workflow lives in [domain.ts](domain.ts). [outcomes.ts](outcomes.ts) calculates funding and inspection results. [db.ts](db.ts) handles persistence and role-specific views. [story.ts](story.ts) creates the playable scenario using the same validated actions as the application.
-
-### Language access and AI assistance
-
-Residents can type in Urdu or Roman Urdu, choose prepared phrases or use optional on-device Urdu dictation when supported. If a local speech model is unavailable, manual entry remains accessible.
-
-Codex assisted with development, debugging and test generation. The application uses explicit rules for investigation suggestions and compatible pickup stops. It requires no paid AI key. Reviewers remain responsible for decisions.
-
-### Privacy and indexing
-
-Search indexing defaults to disabled. In public indexing test mode, only the home page and guide enter the sitemap. Workspace and verification routes remain excluded. The local demo uses shared credentials and in-memory sessions. Keep it on a trusted machine and use fictional data only.
-
-## Testing
-
-Install Chromium once, then run the complete verification pipeline.
-
-```bash
-npx playwright install chromium
-npm run verify
+```powershell
+npm run account -- disable crew01
+npm run account -- rotate crew01
 ```
 
-| Suite | Run individually | Passed |
-|---|---|---:|
-| Unit | `npm run test:unit` | 17 |
-| Integration | `npm run test:integration` | 13 |
-| Regression | `npm run test:regression` | 18 |
-| Smoke and SEO | `npm run test:smoke` | 1 |
-| End-to-end | `npm run test:e2e` | 2 |
+## Tests
 
-The recorded v2.0 run passed **51 executions covering 34 distinct tests**, with no failures or skips. Regression checks deliberately rerun selected cases. Lint, type checking and the production build also passed.
+```powershell
+npx playwright install chromium
+npm run verify
+npm run bench
+npm audit --omit=dev
+```
 
-Verification used Debian 13, Node.js 24, MongoDB 7.0.24 and Chromium 158. Windows and live Urdu dictation remain unverified. 
+Automated tests use disposable local MongoDB replica sets. The first run may download MongoDB 7.0.24. With an installed compatible binary, set MONGOMS_SYSTEM_BINARY to the mongod executable and MONGOMS_VERSION to its version. PSK_CHROMIUM may point to a local Chromium executable. The benchmark deliberately measures the transaction path without HTTP, authentication, images or network latency. See [TESTING.md](TESTING.md).
 
-## Before a field pilot
+## Code map
 
-A real pilot needs written authorization, a receiving facility, verified prices, worker safeguards and independent field checks. Replace the shared demo credentials and temporary session store before handling real records.
+| Path | Purpose |
+| --- | --- |
+| src/model.ts | Strict commands and types shared with the client |
+| src/actions.ts | Role checks, transaction dispatch, incident grouping, referral, work and prevention |
+| src/store.ts | Collections and indexes, including one active case per site |
+| src/outcomes.ts and src/calendar.ts | Daily evidence rules and durable inspection reminders |
+| src/http.ts, src/auth.ts and src/views.ts | Origin checks, login, session and role-specific response fields |
+| src/evidence.ts | Image normalization and coarse distance categories |
+| src/cost.ts | Monthly monitoring cost and two-extra-check sensitivity |
+| web/ | React screens, Urdu / English controls and small-screen styles |
+| tests/ | Rules, API, restart, browser and concurrency coverage |
+| .github/workflows/verify.yml | GitHub Actions checks for the pilot and the simulation |
 
-The first question for a pilot is simple. **After a change to collection, how often are both the park entrance and the surrounding street clear, and what does that improvement cost?**
+## Project background
+
+SaafRahe began as a response to the Saaf Karachi challenge at CodeStorm Karachi 2026. The project is maintained by [Farah Arif](https://github.com/farah-arif). Development included AI assistance with implementation, debugging, tests and documentation.

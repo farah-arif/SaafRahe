@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 490">
+<defs>
+<clipPath id="frame"><path d="M45 425Q-5 345 41 204Q82 69 202 45Q266 32 353 20Q542 0 581 192Q631 376 550 423Q456 480 279 467Q103 465 45 425"/></clipPath>
+<g id="palm"><path d="M-5 1Q16-125 0-208Q26-123 9 1" fill="#865535"/><path fill="#075547" d="M0-201Q-65-230-88-159Q-48-195 0-201Q-53-180-38-111Q-33-164 0-201Q39-186 62-143Q62-203 0-201Q49-221 88-198Q59-247 0-201Q36-239 22-272Q18-237 0-201Q-34-267-75-235Q-40-239 0-201"/><path fill="#27836c" d="M0-201Q-15-247-39-254Q-10-258 0-201Q62-245 75-231Q42-263 0-201Q22-152 8-126Q44-157 0-201"/></g>
+<g id="wheel"><circle r="24" fill="#132f30"/><circle r="14" fill="#fff4d5"/><circle r="8" fill="#638a7d"/></g>
+<pattern id="windows" width="16" height="17" patternUnits="userSpaceOnUse"><rect width="9" height="10" fill="#88bdb0"/></pattern>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="620" height="490" fill="#c9e9e1"/><circle cx="378" cy="132" r="78" fill="#ffc65d"/>
+<path fill="#fff9eb" d="M46 145Q50 124 89 128Q124 76 164 124Q199 117 226 145M400 167Q416 136 450 146Q483 105 518 152L564 167"/>
+<path fill="#98cabe" d="M0 310V201H90V181H150V236H207V161H268V213H335V181H391V238H439V198H480V239H620V310"/>
+<path fill="url(#windows)" d="M95 190H148V290H95ZM213 171H264V283H213ZM341 190H388V266H341Z"/>
+<path fill="#649f87" d="M0 371V247Q66 173 109 260Q161 199 213 263Q252 221 307 264Q388 207 430 266Q499 185 543 238L620 218V371"/>
+<use href="#palm" transform="translate(469 298) scale(.84)"/><use href="#palm" transform="translate(94 308) scale(.72)"/>
+<path fill="#f7ce91" d="M-5 292H630V370H-5Z"/>
+<path fill="#164f42" d="M100 357V228H348V357"/>
+<path stroke="#8dab78" stroke-width="4" d="M120 259V349M135 251V349M150 248V349M165 247V349M180 244V349M195 240V349M210 240V349M225 240V349M240 240V349M255 240V349M270 240V349M285 240V349M300 240V349M315 240V349M330 240V349"/>
+<path fill="#efaf72" d="M92 354V216H354V354H321V298C321 228 132 228 132 298V354Z"/>
+<path fill="#ffdda2" d="M88 218L222 184L360 218V229H88ZM87 245H127V354H87ZM320 245H358V354H320Z"/>
+<rect x="80" y="216" width="285" height="32" rx="4" fill="#0a5149"/><text x="222" y="238" text-anchor="middle" fill="#fff7dc" font-family="sans-serif" font-size="16" letter-spacing="2" font-weight="bold">QALANDARIA PARK</text>
+<use href="#palm" transform="translate(536 364) scale(1.12)"/>
+<path fill="#297b53" d="M0 360V285Q31 257 45 304Q79 278 96 330Q136 285 166 360M440 360Q478 273 522 314Q550 244 620 290V360"/>
+<path fill="#63a647" d="M0 362V322Q24 294 61 339Q97 317 125 362M500 362Q545 301 568 336L620 306V362"/>
+<path fill="#fff2cc" d="M0 354H620V490H0Z"/><path fill="#90b9a8" d="M0 371H620V490H0Z"/>
+<path stroke="#fff5d8" stroke-width="6" stroke-dasharray="82 36" d="M0 432H620"/>
+<ellipse cx="365" cy="404" rx="181" ry="10" fill="#427769"/>
+<path fill="#133c37" d="M211 355H508V387H211Z"/>
+<path fill="#087363" d="M184 278L226 255H397V368H209Z"/>
+<path fill="#0b564b" d="M184 278L226 255L249 368H209Z"/>
+<path stroke="#38937a" stroke-width="6" d="M250 266L268 357M367 266V357"/>
+<path fill="#ffbd46" d="M401 282H470L510 338V374H401Z"/>
+<path fill="#174842" d="M416 295H464L491 336H416Z"/><path fill="#96d6cc" d="M421 300H460L478 330H421Z"/>
+<path stroke="#fff7ce" stroke-width="9" d="M492 353H510M224 262H394"/>
+<path stroke="#123f38" stroke-width="5" d="M416 348H431M490 379H523"/>
+<use href="#wheel" x="270" y="383"/><use href="#wheel" x="450" y="383"/>
+<path fill="#d8efb7" d="M288 288Q343 279 342 330Q286 340 288 288"/><path stroke="#087363" stroke-width="5" d="M305 305L345 334"/>
+<path fill="#ffb039" d="M82 317H134L126 380H91Z"/><path stroke="#164e42" stroke-width="9" d="M77 316H139M91 380H100M121 380H130"/>
+</g><path fill="none" stroke="#14564c" stroke-width="3" stroke-linecap="round" d="M235 92Q249 90 254 101Q260 88 272 87M286 65Q295 64 301 72Q307 60 316 61M170 166Q178 163 183 172Q188 162 196 163"/>
+</svg>

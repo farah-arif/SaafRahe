@@ -2,12 +2,16 @@
   "compilerOptions": {
     "target": "ES2023",
     "module": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "skipLibCheck": true,
     "strict": true,
+    "erasableSyntaxOnly": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "*.tsx"]
+  "include": ["src", "web", "tests"]
 }

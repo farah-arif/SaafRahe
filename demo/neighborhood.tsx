@@ -413,8 +413,9 @@ export function Prevention({ data, busy, run, when, c }: Panel & { c: any }) {
                     }
                   >
                     <strong>{t.status}</strong>
-                    {t.days}/30 days observed clear at both points · {t.visits}{" "}
-                    visits since the change
+                    {t.checked ? t.days + "/" + t.checked : "No"} checked days
+                    clear · {t.unknown} days unknown · {t.visits} visits since
+                    the change
                   </div>
                   {t.span > 0 && (
                     <div className="hint">
@@ -432,9 +433,9 @@ export function Prevention({ data, busy, run, when, c }: Panel & { c: any }) {
                     </div>
                   )}
                   <p>
-                    Each day needs a paired observation. Any waste seen at
-                    either point remains visible for this trial. Unobserved days
-                    cannot establish sustained improvement.
+                    Each checked day counts once. Any waste seen at either point
+                    remains visible for this trial. Unobserved days cannot
+                    establish sustained improvement.
                   </p>
                   {t.dates.map((x: any) => (
                     <p key={x.slot}>

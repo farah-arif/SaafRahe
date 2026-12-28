@@ -350,7 +350,7 @@ export function related(s: any, b: any) {
   return s.cases.find(
     (c: any) =>
       c.place === b.place &&
-      Math.abs((c.observed ?? c.created) - b.at) <= 2 * hour &&
+      (!c.collected || b.at <= c.collected.at) &&
       (!c.baseline || b.at <= c.baseline),
   );
 }

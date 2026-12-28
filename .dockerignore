@@ -1,0 +1,9 @@
+*
+!package*.json
+!index.html
+!web
+!web/**
+!src
+!src/**
+!public
+!public/**

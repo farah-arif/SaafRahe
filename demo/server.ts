@@ -68,7 +68,7 @@ export function server(site = "http://localhost:3000", index = false) {
   app.get(["/app", "/check", "/report"], (q, r) =>
     r.send(html(q.path, base, false)),
   );
-  app.set("trust proxy", "loopback");
+  app.set("trust proxy", false);
   app.use(
     "/api",
     express.json({ limit: "5kb" }),
@@ -89,7 +89,7 @@ export function server(site = "http://localhost:3000", index = false) {
     rateLimit({
       limit: n,
       windowMs: 60000,
-      keyGenerator: () => "local",
+
       handler: (_, r) =>
         r.status(429).json({ message: "Too many attempts. Wait one minute." }),
     });
